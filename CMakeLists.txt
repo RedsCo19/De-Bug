@@ -46,6 +46,14 @@ add_executable(puzzletest src/core/oldMain.cpp)
 target_include_directories(puzzletest PRIVATE src/core src/terminal)
 target_link_libraries(puzzletest PRIVATE raylib)
 
+# Puzzle logic tests (no raylib). Run from the repo root: ./build/puzzle_tests
+add_executable(puzzle_tests
+    tests/test_puzzles.cpp
+    src/core/CommandParser.cpp
+    src/core/PuzzleEngine.cpp
+)
+target_include_directories(puzzle_tests PRIVATE src/core/headers)
+
 add_executable(TerminalGame ${SOURCES} ${HEADERS})
 
 target_include_directories(TerminalGame PRIVATE
