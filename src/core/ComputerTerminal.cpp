@@ -35,7 +35,7 @@ void ComputerTerminal::open(const std::string& roomId) {
     // gameState.player.currentRoomId = roomId;
 
     Room* room = gameState.currentRoom();
-    if (room) {
+    if (room && room->puzzle.status != PuzzleStatus::Solved) {
         room->puzzle.status = PuzzleStatus::Active;
     }
 
