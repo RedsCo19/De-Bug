@@ -147,7 +147,8 @@ bool isTouchingBox(const BoundingBox& a, const BoundingBox& b, float eps = 0.25f
 
 void showLevelTitle(const std::string& name) {
     double startTime = GetTime();
-    while (GetTime() - startTime < 1.0) {
+    // EndDrawing clears the close flag, so stop here and leave it set for the caller
+    while (!WindowShouldClose() && GetTime() - startTime < 1.0) {
         BeginDrawing();
             ClearBackground(BLACK);
             int fontSize = 40;
@@ -696,6 +697,7 @@ int main(void) {
                     currentLevel--;
                 } else {
                     showLevelTitle(level.name);
+                    if (WindowShouldClose()) break;
                     bugPos = level.playerStart;
                     verticalVelocity = 0.0f;
                     onGround = false;
