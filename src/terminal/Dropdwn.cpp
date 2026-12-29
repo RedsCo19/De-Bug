@@ -100,7 +100,7 @@ void Dropdwn::draw() {
             } else {
                 if (!currentText.empty()) {
                     DrawTextEx(terminalFont, currentText.c_str(), (Vector2){(float)cursorX, (float)y}, fontSize, 1, GREEN);
-                    cursorX += MeasureText(currentText.c_str(), fontSize);
+                    cursorX += (int)MeasureTextEx(terminalFont, currentText.c_str(), fontSize, 1).x;
                     currentText.clear();
                 }
 
