@@ -338,7 +338,6 @@ int main(void) {
 
     Sound walkSound     = LoadSound("src/assets/sounds/walk.mp3");
     Sound jumpSound     = LoadSound("src/assets/sounds/jump.mp3");
-    Sound computerSound = LoadSound("src/assets/sounds/computer.mp3");
     Sound doorSound     = LoadSound("src/assets/sounds/door.mp3");
     Sound key           = LoadSound("src/assets/sounds/key1.mp3");
 
@@ -347,7 +346,6 @@ int main(void) {
         cout << "Failed to load level file.\n";
         UnloadSound(walkSound);
         UnloadSound(jumpSound);
-        UnloadSound(computerSound);
         UnloadSound(doorSound);
         UnloadSound(key);
         CloseAudioDevice();
@@ -740,7 +738,6 @@ int main(void) {
                 if (!allPapersCollected) {
                     statusText = "Find the file first.";
                 } else {
-                    PlaySound(computerSound);
                     terminal.open(roomId);
                 }
             }
@@ -936,7 +933,6 @@ int main(void) {
 
     UnloadSound(walkSound);
     UnloadSound(jumpSound);
-    UnloadSound(computerSound);
     UnloadSound(doorSound);
     UnloadSound(key);
 
