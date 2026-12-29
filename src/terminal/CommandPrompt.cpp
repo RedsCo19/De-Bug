@@ -167,7 +167,7 @@ void CommandPrompt::draw()
     int boxH    = (int)layoutHeight() - 40;
     int promptY = 20 + boxH - 40;
     DrawRectangle(20, 20, boxW, boxH, BLACK);
-    DrawRectangleLines(20, 20, boxW, boxH, GREEN);
+    DrawRectangleLinesEx((Rectangle){20, 20, (float)boxW, (float)boxH}, 2, GREEN);
 
     int y        = 40;
     int maxLines = std::max(0, (promptY - y) / 24); //rows that fit above the prompt

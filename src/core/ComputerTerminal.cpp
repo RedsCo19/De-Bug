@@ -10,6 +10,7 @@
 ComputerTerminal::ComputerTerminal()
     : openFlag(false),
     terminalFont(LoadFont("src/assets/fonts/terminal.ttf")) {
+    SetTextureFilter(terminalFont.texture, TEXTURE_FILTER_BILINEAR); //keeps scaled text readable
     PuzzleLoader::loadAll(gameState, "src/assets/puzzles", "src/assets/commands.txt");
     computerSound = LoadSound("src/assets/sounds/computer.mp3");
     typingSounds[0] = LoadSound("src/assets/sounds/type1.mp3");
