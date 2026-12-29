@@ -163,18 +163,22 @@ void CommandPrompt::update()
 
 void CommandPrompt::draw()
 {
-    DrawRectangle(20, 20, 960, 660, BLACK);
-    DrawRectangleLines(20, 20, 960, 660, GREEN);
+    int boxW    = GetScreenWidth() - 40;
+    int boxH    = GetScreenHeight() - 40;
+    int promptY = 20 + boxH - 40;
+    DrawRectangle(20, 20, boxW, boxH, BLACK);
+    DrawRectangleLines(20, 20, boxW, boxH, GREEN);
 
-    int y     = 40;
-    int start = (log.size() > 25) ? (int)log.size() - 25 : 0;
+    int y        = 40;
+    int maxLines = std::max(0, (promptY - y) / 24); //rows that fit above the prompt
+    int start    = std::max(0, (int)log.size() - maxLines);
 
     for (int i = start; i < (int)log.size(); i++) {
         DrawTextEx(this->terminalFont, log[i].c_str(), (Vector2){40, (float)y}, 22, 1, GREEN);
         y += 24;
     }
 
-    DrawTextEx(terminalFont, (" > " + input).c_str(), (Vector2){40, 640}, 24, 1, GREEN);
+    DrawTextEx(terminalFont, (" > " + input).c_str(), (Vector2){40, (float)promptY}, 24, 1, GREEN);
 }
 
 bool CommandPrompt::isFinished() const { return finished; }
