@@ -63,7 +63,9 @@ void ComputerTerminal::update() {
     }
 
     if (activeEditor) {
+        SetMouseScale(1 / Terminal::uiScale(), 1 / Terminal::uiScale());
         activeEditor->update();
+        SetMouseScale(1, 1);
 
         if (activeEditor->isFinished()) {
             Room* room = gameState.currentRoom();
@@ -109,11 +111,19 @@ void ComputerTerminal::update() {
 void ComputerTerminal::draw() {
     if (!openFlag) return;
 
+    //scale drawing and mouse together so clicks land on what is drawn
+    float scale = Terminal::uiScale();
+    BeginMode2D((Camera2D){ {0, 0}, {0, 0}, 0, scale });
+    SetMouseScale(1 / scale, 1 / scale);
+
     if (activeEditor) {
         activeEditor->draw();
     } else if (commandPrompt) {
         commandPrompt->draw();
     }
+
+    SetMouseScale(1, 1);
+    EndMode2D();
 }
 
 void ComputerTerminal::playTypingSound() {

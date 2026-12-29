@@ -163,8 +163,8 @@ void CommandPrompt::update()
 
 void CommandPrompt::draw()
 {
-    int boxW    = GetScreenWidth() - 40;
-    int boxH    = GetScreenHeight() - 40;
+    int boxW    = (int)layoutWidth() - 40;
+    int boxH    = (int)layoutHeight() - 40;
     int promptY = 20 + boxH - 40;
     DrawRectangle(20, 20, boxW, boxH, BLACK);
     DrawRectangleLines(20, 20, boxW, boxH, GREEN);
