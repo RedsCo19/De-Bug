@@ -57,6 +57,14 @@ add_executable(puzzle_tests
 )
 target_include_directories(puzzle_tests PRIVATE src/core/headers)
 
+# Room file tests (raylib types only, no window). Run from the repo root: ./build/level_tests
+add_executable(level_tests
+    tests/test_levels.cpp
+    src/core/LevelLoader.cpp
+)
+target_include_directories(level_tests PRIVATE src/core/headers)
+target_link_libraries(level_tests PRIVATE raylib)
+
 add_executable(TerminalGame ${SOURCES} ${HEADERS})
 
 target_include_directories(TerminalGame PRIVATE
