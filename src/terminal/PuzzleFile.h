@@ -78,6 +78,9 @@ struct PuzzleFile {
     // -------------------------------------------------------
     void syncToPuzzleState(PuzzleState& ps) const
     {
+        //files are rebuilt blank on reopen, so keep the answer that solved it
+        if (ps.status == PuzzleStatus::Solved) return;
+
         if (type == FileType::Typing) {
             //put the saved answers back into a single playerCode string
             ps.playerCode = typingSavedAnswers.empty() ? "" : typingSavedAnswers[0];

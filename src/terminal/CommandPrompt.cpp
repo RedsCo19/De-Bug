@@ -103,13 +103,15 @@ void CommandPrompt::processInput(const std::string& text)
             log.push_back("File not found: " + tokens[1]);
             return;
         }
-        if (!f->saved) {
+        //a solved puzzle skips this so CommandParser can say it is already solved
+        Room* room = parser.currentRoom();
+        bool solved = room && room->puzzle.status == PuzzleStatus::Solved;
+        if (!solved && !f->saved) {
             log.push_back("Save the file first.");
             return;
         }
 
         //syncthe saved answers into PuzzleState and let the CommandParser validate
-        Room* room = parser.currentRoom();
         if (room) f->syncToPuzzleState(room->puzzle);
 
         //if they "run" with no editor code (aKA answers already synced into PuzzleState)

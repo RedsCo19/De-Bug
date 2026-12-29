@@ -4,6 +4,7 @@
 #include "CommandParser.h"
 #include "GameState.h"
 #include "PuzzleLoader.h"
+#include "terminal/PuzzleFile.h"
 
 #include <iostream>
 #include <string>
@@ -145,6 +146,22 @@ static void test_solved_puzzle_stays_solved() {
     CHECK(room.puzzle.status == PuzzleStatus::Solved);
 }
 
+// Reopening the computer rebuilds blank files; syncing one must not wipe the answer.
+static void test_blank_file_keeps_solved_answer() {
+    PuzzleState ps;
+    ps.type = PuzzleType::Typing;
+    ps.playerCode = "answer";
+    PuzzleFile blank = PuzzleFile::fromPuzzleState(ps, "door.py");
+
+    ps.status = PuzzleStatus::Solved;
+    blank.syncToPuzzleState(ps);
+    CHECK(ps.playerCode == "answer");
+
+    ps.status = PuzzleStatus::Active;
+    blank.syncToPuzzleState(ps);
+    CHECK(ps.playerCode.empty());
+}
+
 static void test_locked_and_missing_room() {
     GameState gs = loadGame();
     CommandParser parser(gs);
@@ -175,6 +192,7 @@ int main() {
     test_typing_is_forgiving();
     test_dropdown_needs_every_slot();
     test_solved_puzzle_stays_solved();
+    test_blank_file_keeps_solved_answer();
     test_locked_and_missing_room();
     test_basic_commands();
 
