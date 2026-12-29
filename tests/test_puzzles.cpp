@@ -69,6 +69,7 @@ static void test_every_puzzle_solvable() {
         CommandResult r = parser.submit("run");
         if (!r.solved) std::cerr << "  not solvable: " << id << "\n";
         CHECK(r.solved);
+        CHECK(hasLine(r, "Correct. The door is now unlocked."));
         CHECK(room.doorUnlocked);
         CHECK(room.puzzle.status == PuzzleStatus::Solved);
     }
@@ -89,6 +90,7 @@ static void test_wrong_answer_keeps_door_locked() {
         CommandParser parser(gs);
         CommandResult r = parser.submit("run");
         CHECK(!r.solved);
+        CHECK(hasLine(r, "Output is incorrect. Try again."));
         CHECK(!room.doorUnlocked);
         CHECK(room.puzzle.status == PuzzleStatus::Active);
     }

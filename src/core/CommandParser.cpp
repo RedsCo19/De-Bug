@@ -146,10 +146,11 @@ CommandResult CommandParser::handleRun(const std::string &playerCode, const std:
 
     if (correct) {
         m_state.markPuzzleSolved();
-        // result.lines.push_back("Correct. The door is now unlocked.");
+        result.lines.push_back("Correct. The door is now unlocked.");
         result.solved = true;
     } else {
         m_state.recordAttempt(playerCode);
+        result.lines.push_back("Output is incorrect. Try again.");
     }
 
     return result;
