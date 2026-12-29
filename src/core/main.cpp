@@ -332,6 +332,7 @@ int main(void) {
 
     SetConfigFlags(FLAG_WINDOW_RESIZABLE);
     InitWindow(screenWidth, screenHeight, "De-Bug");
+    SetExitKey(KEY_NULL); // Escape closes the in-game terminal, not the game
     InitAudioDevice();
 
     Sound walkSound     = LoadSound("src/assets/sounds/walk.mp3");
