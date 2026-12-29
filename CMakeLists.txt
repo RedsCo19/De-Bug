@@ -55,7 +55,7 @@ add_executable(puzzle_tests
     src/core/CommandParser.cpp
     src/core/PuzzleEngine.cpp
 )
-target_include_directories(puzzle_tests PRIVATE src src/core/headers)
+target_include_directories(puzzle_tests PRIVATE src/core/headers)
 
 # Room file tests (raylib types only, no window). Run from the repo root: ./build/level_tests
 add_executable(level_tests

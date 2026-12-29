@@ -31,6 +31,11 @@ void ComputerTerminal::rebuildPuzzleFiles() {
 
 void ComputerTerminal::open(const std::string& roomId) {
     PlaySound(computerSound);
+    openFlag = true;
+
+    //same computer as last time: keep its files and history
+    if (commandPrompt && gameState.activeRoomId == roomId) return;
+
     gameState.activeRoomId = roomId;
     // gameState.player.currentRoomId = roomId;
 
@@ -44,8 +49,6 @@ void ComputerTerminal::open(const std::string& roomId) {
     parser = std::make_unique<CommandParser>(gameState);
     commandPrompt = std::make_unique<CommandPrompt>(*parser, &puzzleFiles, terminalFont, *this);
     activeEditor.reset();
-
-    openFlag = true;
 }
 
 
@@ -85,6 +88,7 @@ void ComputerTerminal::update() {
 
     // get the last result from commandPrompt somehow
         if (commandPrompt->wantsToExit()) {
+            commandPrompt->clearExitRequest();
             close();
             return;
         }
@@ -124,7 +128,5 @@ void ComputerTerminal::playTypingSound() {
 void ComputerTerminal::close() {
     StopSound(computerSound);
     activeEditor.reset();
-    commandPrompt.reset();
-    parser.reset();
     openFlag = false;
 }

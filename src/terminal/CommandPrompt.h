@@ -39,6 +39,7 @@ public:
     void draw()            override;
     bool isFinished() const override;
     bool wantsToExit() const;
+    void clearExitRequest() { exitRequested = false; }
 
     bool        wantsToOpenFile()      const;
     std::string getRequestedOpenFile() const;
