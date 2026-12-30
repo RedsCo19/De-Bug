@@ -495,16 +495,14 @@ int main(void) {
     while (!WindowShouldClose()) {
         statusText.clear();
 
-        UnloadRenderTexture(target);
-        target = LoadRenderTexture(GetScreenWidth(), GetScreenHeight());
-        float res[2] = { (float)GetScreenWidth(), (float)GetScreenHeight() };
-        SetShaderValue(asciiShader, resolutionLoc, res, SHADER_UNIFORM_VEC2);
-
-        // Screen resizing & ASCII shader logic updates
-        if (IsWindowResized()) {
+        // Compare sizes: IsWindowResized() would miss resizes on the title screens
+        int width = GetScreenWidth();
+        int height = GetScreenHeight();
+        if (width > 0 && height > 0 &&
+            (width != target.texture.width || height != target.texture.height)) {
             UnloadRenderTexture(target);
-            target = LoadRenderTexture(GetScreenWidth(), GetScreenHeight());
-            float res[2] = { (float)GetScreenWidth(), (float)GetScreenHeight() };
+            target = LoadRenderTexture(width, height);
+            float res[2] = { (float)width, (float)height };
             SetShaderValue(asciiShader, resolutionLoc, res, SHADER_UNIFORM_VEC2);
         }
 
