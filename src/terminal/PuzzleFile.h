@@ -4,7 +4,6 @@
 #include <string>
 #include <vector>
 #include "core/headers/GameState.h"
-#include "core/headers/PuzzleEngine.h"
 #include <sstream>
 
 // -------------------------------------------------------
@@ -24,12 +23,10 @@ struct PuzzleFile {
     std::vector<std::string> starterCodeLines;
 
     //typing puzzle data
-    std::vector<std::string> typingSolutions;
     std::vector<std::string> typingSavedAnswers;
 
     //dropdown puzzle data
     std::vector<std::vector<std::string>> dropdownOptions;
-    std::vector<std::string>              dropdownSolutions;
     std::vector<int>                      dropdownSavedIndices;
 
     bool saved = false;
@@ -57,15 +54,11 @@ struct PuzzleFile {
             for (auto& d : ps.dropdowns)
                 pf.dropdownOptions.push_back(d.options);
 
-            pf.dropdownSolutions   = ps.correctSequence;
             pf.dropdownSavedIndices = std::vector<int>(ps.dropdowns.size(), 0);
 
         } else {
             pf.type = FileType::Typing;
 
-            //for typing puzzles the solution is gonna marked by a single string —
-            //wrap it in a vector to match the per-blank structure for typing class
-            pf.typingSolutions    = { ps.correctCode };
             pf.typingSavedAnswers = { "" };
         }
 
@@ -89,16 +82,6 @@ struct PuzzleFile {
                 ps.dropdowns[i].selectedIndex = dropdownSavedIndices[i];
             }
         }
-    }
-
-    // -------------------------------------------------------
-    // validate using puzzle engine
-    // -------------------------------------------------------
-    bool checkCorrectness(PuzzleState& ps, PuzzleEngine& engine) const
-    {
-        if (!saved) return false;
-        syncToPuzzleState(ps);
-        return engine.validate(ps, ps.type);
     }
 };
 

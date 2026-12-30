@@ -54,19 +54,6 @@ public:
                       << roomsDir << "\n";
     }
 
-    // Loads a single room file and adds it to gameState.
-    // Useful for hot-reloading a specific room during development.
-    static bool loadRoom(GameState&         gameState,
-                         const std::string& filePath,
-                         const std::string& roomId)
-    {
-        Room room;
-        room.id = roomId;
-        if (!parseRoomFile(filePath, room)) return false;
-        gameState.rooms[roomId] = room;
-        return true;
-    }
-
 private:
 
     static bool parseRoomFile(const std::string& filePath, Room& room)
@@ -201,14 +188,6 @@ static std::unordered_map<std::string, std::string>
         }
  
         return commands;
-    }
-
-    // zeroPad(1, 2) -> "01", zeroPad(12, 2) -> "12"
-    static std::string zeroPad(int value, int width)
-    {
-        std::string s = std::to_string(value);
-        while ((int)s.size() < width) s = "0" + s;
-        return s;
     }
 
     static std::vector<std::string> splitBySpace(const std::string& s)

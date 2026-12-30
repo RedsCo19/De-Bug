@@ -74,18 +74,6 @@ BoundingBox getCylinderExBounds(const CylinderExObject& c) {
     return box;
 }
 
-vector<BoundingBox> buildPlatformBounds(const LevelData& level) {
-    vector<BoundingBox> bounds;
-
-    for (const BoxObject& box : level.boxes) {
-        if (isCollidableBox(box)) {
-            bounds.push_back(makeBoundingBox(box.position, box.size));
-        }
-    }
-
-    return bounds;
-}
-
 vector<BoundingBox> buildSolidBounds(const LevelData& level) {
     vector<BoundingBox> solids;
 
@@ -379,7 +367,6 @@ int main(void) {
     const float jumpStrength = 0.76f * (60.0f / (float)fps);
     bool onGround = true;
 
-    string collisionText = "Colliding with: none";
     string statusText = "";
 
     ComputerTerminal terminal;
@@ -521,7 +508,6 @@ int main(void) {
 
         SetShaderValue(asciiShader, fontSizeLoc, &fontSize, SHADER_UNIFORM_FLOAT);
 
-        vector<BoundingBox> platformBounds = buildPlatformBounds(level);
         vector<BoundingBox> solidBounds = buildSolidBounds(level);
 
         if (bridgeSpawned && !level.bridgeBoxes.empty()) {
@@ -667,7 +653,6 @@ int main(void) {
             BoundingBox playerBox = makePlayerBox(bugPos);
             bool hitComputer = isTouchingBox(playerBox, computerBox);
             bool hitDoor = isTouchingBox(playerBox, doorBox);
-            bool hitPlatform = false;
 
             string roomId = "challenge" + to_string(currentLevel);
             Room* room = terminal.getGameState().getRoom(roomId);
@@ -701,25 +686,6 @@ int main(void) {
                 }
             } else if (hitDoor && !doorUnlocked) {
                 statusText = "Door is locked.";
-            }
-
-            for (const BoundingBox& box : platformBounds) {
-                if (isTouchingBox(playerBox, box)) {
-                    hitPlatform = true;
-                    break;
-                }
-            }
-
-            if (hitComputer && hitDoor) {
-                collisionText = "Colliding with: computer and door";
-            } else if (hitComputer) {
-                collisionText = "Colliding with: computer";
-            } else if (hitDoor) {
-                collisionText = "Colliding with: door";
-            } else if (hitPlatform) {
-                collisionText = "Colliding with: platform";
-            } else {
-                collisionText = "Colliding with: none";
             }
 
             // Paper pickup
@@ -904,7 +870,6 @@ int main(void) {
 
             // Render HUD over Post-Processing as GREEN for ASCII visibility
             DrawFPS(10, 10);
-            // DrawText(collisionText.c_str(), 10, 35, 20, GREEN);
             // DrawText(onGround ? "Grounded" : "Airborne", 10, 60, 20, GREEN);
             string roomId = "challenge" + to_string(currentLevel);
             if (roomId == "challenge1")
