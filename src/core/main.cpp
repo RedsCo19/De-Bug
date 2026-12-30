@@ -359,11 +359,11 @@ int main(void) {
     camera.projection = CAMERA_PERSPECTIVE;
     Vector3 camOffset = { 0.0f, 10.0f, 18.0f };
 
-    Model computerModel = LoadModel("src/renderer/objects/computer.obj");
-    Model computerScreenModel = LoadModel("src/renderer/objects/computer-screen.obj");
+    Model computerModel = LoadModel("src/assets/objects/computer.obj");
+    Model computerScreenModel = LoadModel("src/assets/objects/computer-screen.obj");
     float computerRot = 180.0f;
 
-    Model bugModel = LoadModel("src/renderer/objects/de-bug.obj");
+    Model bugModel = LoadModel("src/assets/objects/de-bug.obj");
     BoundingBox bugBounds = GetMeshBoundingBox(bugModel.meshes[0]);
     float bugSizeY = bugBounds.max.y - bugBounds.min.y;
     PLAYER_RADIUS = bugSizeY / 2.0f;
