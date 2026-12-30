@@ -61,11 +61,6 @@ struct Room {
     bool doorUnlocked = false;
 
     PuzzleState puzzle; // one puzzle per room
-
-    //check is the puzzle is solved
-    bool isPuzzleSolved() const {
-        return puzzle.status == PuzzleStatus::Solved;
-    }
 };
 
 // -------------------------------------------------------

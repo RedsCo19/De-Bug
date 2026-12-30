@@ -192,5 +192,3 @@ void CommandPrompt::clearOpenRequest()
     requestedOpenFile.clear();
     finished = false;
 }
-
-void CommandPrompt::addLine(const std::string& line) { log.push_back(line); }

@@ -44,7 +44,6 @@ public:
     bool        wantsToOpenFile()      const;
     std::string getRequestedOpenFile() const;
     void        clearOpenRequest();
-    void        addLine(const std::string& line);
     ComputerTerminal& terminal;
 };
 
