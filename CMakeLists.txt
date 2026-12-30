@@ -45,10 +45,6 @@ set(HEADERS
     src/terminal/Terminal.h
 )
 
-add_executable(puzzletest src/core/oldMain.cpp)
-target_include_directories(puzzletest PRIVATE src/core src/terminal)
-target_link_libraries(puzzletest PRIVATE raylib)
-
 # Puzzle logic tests (no raylib). Run from the repo root: ./build/puzzle_tests
 add_executable(puzzle_tests
     tests/test_puzzles.cpp
