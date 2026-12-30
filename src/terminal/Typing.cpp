@@ -50,7 +50,7 @@ void Typing::update() {
         terminal.playTypingSound();
     }
 
-    Rectangle saveButton = { 820, 620, 120, 40 };
+    Rectangle saveButton = saveButtonRect();
     if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON) &&
         isMouseInside((int)saveButton.x, (int)saveButton.y, (int)saveButton.width, (int)saveButton.height)) {
         file->typingSavedAnswers = userAnswers;
@@ -103,9 +103,9 @@ void Typing::draw() {
         }
     }
 
-    Rectangle saveButton = { 820, 620, 120, 40 };
+    Rectangle saveButton = saveButtonRect();
     DrawRectangleLinesEx(saveButton, 2, GREEN);
-    DrawTextEx(terminalFont, "Save", (Vector2){855, 628}, 20, 1, GREEN);
+    DrawTextEx(terminalFont, "Save", (Vector2){saveButton.x + 35, saveButton.y + 8}, 20, 1, GREEN);
 }
 
 bool Typing::isFinished() const {

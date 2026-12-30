@@ -67,7 +67,7 @@ bool Dropdwn::isMouseInside(int x, int y, int w, int h) const {
 }
 
 void Dropdwn::update() {
-    Rectangle saveButton = { 820, 620, 120, 40 };
+    Rectangle saveButton = saveButtonRect();
 
     if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON) &&
         isMouseInside((int)saveButton.x, (int)saveButton.y,
@@ -135,9 +135,9 @@ void Dropdwn::draw() {
         }
     }
 
-    Rectangle saveButton = { 820, 620, 120, 40 };
+    Rectangle saveButton = saveButtonRect();
     DrawRectangleLinesEx(saveButton, 2, GREEN);
-    DrawTextEx(terminalFont, "Save", (Vector2){855, 628}, 20, 1, GREEN);
+    DrawTextEx(terminalFont, "Save", (Vector2){saveButton.x + 35, saveButton.y + 8}, 20, 1, GREEN);
 }
 
 bool Dropdwn::isFinished() const {

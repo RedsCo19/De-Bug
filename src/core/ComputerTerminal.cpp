@@ -10,6 +10,7 @@
 ComputerTerminal::ComputerTerminal()
     : openFlag(false),
     terminalFont(LoadFont("src/assets/fonts/terminal.ttf")) {
+    SetTextureFilter(terminalFont.texture, TEXTURE_FILTER_BILINEAR); //keeps scaled text readable
     PuzzleLoader::loadAll(gameState, "src/assets/puzzles", "src/assets/commands.txt");
     computerSound = LoadSound("src/assets/sounds/computer.mp3");
     typingSounds[0] = LoadSound("src/assets/sounds/type1.mp3");
@@ -66,7 +67,9 @@ void ComputerTerminal::update() {
     }
 
     if (activeEditor) {
+        SetMouseScale(1 / Terminal::uiScale(), 1 / Terminal::uiScale());
         activeEditor->update();
+        SetMouseScale(1, 1);
 
         if (activeEditor->isFinished()) {
             Room* room = gameState.currentRoom();
@@ -113,11 +116,19 @@ void ComputerTerminal::update() {
 void ComputerTerminal::draw() {
     if (!openFlag) return;
 
+    //scale drawing and mouse together so clicks land on what is drawn
+    float scale = Terminal::uiScale();
+    BeginMode2D((Camera2D){ {0, 0}, {0, 0}, 0, scale });
+    SetMouseScale(1 / scale, 1 / scale);
+
     if (activeEditor) {
         activeEditor->draw();
     } else if (commandPrompt) {
         commandPrompt->draw();
     }
+
+    SetMouseScale(1, 1);
+    EndMode2D();
 }
 
 void ComputerTerminal::playTypingSound() {
