@@ -161,6 +161,95 @@ void showLevelTitle(const std::string& name) {
     }
 }
 
+// Green ASCII art in the middle of the window with a blinking prompt below it
+void drawAsciiScreen(const char* art, const char* prompt) {
+    int lineHeight = 18;
+    int titleFontSize = 16;
+    int fixedCharWidth = MeasureText("/", titleFontSize);
+
+    int maxCols = 0;
+    int rows = 1;
+    int currentCols = 0;
+    for (const char* p = art; *p != '\0'; p++) {
+        if (*p == '\n') {
+            if (currentCols > maxCols) maxCols = currentCols;
+            currentCols = 0;
+            rows++;
+        } else {
+            currentCols++;
+        }
+    }
+    if (currentCols > maxCols) maxCols = currentCols;
+
+    int startX = GetScreenWidth() / 2 - (maxCols * fixedCharWidth) / 2;
+    int halfHeight = (rows * lineHeight + titleFontSize) / 2;
+    int y = GetScreenHeight() / 2 - halfHeight;
+
+    int row = 0;
+    int col = 0;
+    for (const char* p = art; *p != '\0'; p++) {
+        if (*p == '\n') {
+            row++;
+            col = 0;
+        } else {
+            if (*p != ' ') {
+                char cStr[2] = { *p, '\0' };
+                DrawText(cStr, startX + col * fixedCharWidth, y + row * lineHeight, titleFontSize, GREEN);
+            }
+            col++;
+        }
+    }
+
+    if ((int)(GetTime() * 2) % 2 == 0) {
+        DrawText(prompt,
+            GetScreenWidth() / 2 - MeasureText(prompt, 18) / 2,
+            GetScreenHeight() / 2 + halfHeight,
+            18, DARKGREEN);
+    }
+}
+
+void showEndScreen() {
+    const char* art =
+        "                        $$\\     $$\\  $$$$$$\\  $$\\   $$\\\n"
+        "                        \\$$\\   $$  |$$  __$$\\ $$ |  $$ |\n"
+        "                         \\$$\\ $$  / $$ /  $$ |$$ |  $$ |\n"
+        "                          \\$$$$  /  $$ |  $$ |$$ |  $$ |\n"
+        "                           \\$$  /   $$ |  $$ |$$ |  $$ |\n"
+        "                            $$ |    $$ |  $$ |$$ |  $$ |\n"
+        "                            $$ |     $$$$$$  |\\$$$$$$  |\n"
+        "                            \\__|     \\______/  \\______/\n"
+        "\n"
+        "$$$$$$$\\  $$$$$$$$\\ $$$$$$$\\  $$\\   $$\\  $$$$$$\\   $$$$$$\\  $$$$$$$$\\ $$$$$$$\\\n"
+        "$$  __$$\\ $$  _____|$$  __$$\\ $$ |  $$ |$$  __$$\\ $$  __$$\\ $$  _____|$$  __$$\\\n"
+        "$$ |  $$ |$$ |      $$ |  $$ |$$ |  $$ |$$ /  \\__|$$ /  \\__|$$ |      $$ |  $$ |\n"
+        "$$ |  $$ |$$$$$\\    $$$$$$$\\ |$$ |  $$ |$$ |$$$$\\ $$ |$$$$\\ $$$$$\\    $$ |  $$ |\n"
+        "$$ |  $$ |$$  __|   $$  __$$\\ $$ |  $$ |$$ |\\_$$ |$$ |\\_$$ |$$  __|   $$ |  $$ |\n"
+        "$$ |  $$ |$$ |      $$ |  $$ |$$ |  $$ |$$ |  $$ |$$ |  $$ |$$ |      $$ |  $$ |\n"
+        "$$$$$$$  |$$$$$$$$\\ $$$$$$$  |\\$$$$$$  |\\$$$$$$  |\\$$$$$$  |$$$$$$$$\\ $$$$$$$  |\n"
+        "\\_______/ \\________|\\_______/  \\______/  \\______/  \\______/ \\________|\\_______/\n"
+        "\n"
+        "                             $$$$$$\\ $$$$$$$$\\ $$\\\n"
+        "                             \\_$$  _|\\__$$  __|$$ |\n"
+        "                               $$ |     $$ |   $$ |\n"
+        "                               $$ |     $$ |   $$ |\n"
+        "                               $$ |     $$ |   \\__|\n"
+        "                               $$ |     $$ |\n"
+        "                             $$$$$$\\    $$ |   $$\\\n"
+        "                             \\______|   \\__|   \\__|";
+
+    double startTime = GetTime();
+    while (!WindowShouldClose()) {
+        // Ignore Enter for the first second so a key press from play cannot skip this screen
+        bool ready = GetTime() - startTime > 1.0;
+        if (ready && IsKeyPressed(KEY_ENTER)) break;
+
+        BeginDrawing();
+            ClearBackground(BLACK);
+            drawAsciiScreen(art, ready ? "press enter to quit" : "");
+        EndDrawing();
+    }
+}
+
 // -----------------------------------------------------------------------------
 // Decorative drawing
 // -----------------------------------------------------------------------------
@@ -438,47 +527,7 @@ int main(void) {
 
         BeginDrawing();
             ClearBackground(BLACK);
-
-            int lineHeight = 18;
-            int titleFontSize = 16;
-            int fixedCharWidth = MeasureText("/", titleFontSize);
-
-            int maxCols = 0;
-            int currentCols = 0;
-            for (const char* p = title; *p != '\0'; p++) {
-                if (*p == '\n') {
-                    if (currentCols > maxCols) maxCols = currentCols;
-                    currentCols = 0;
-                } else {
-                    currentCols++;
-                }
-            }
-            if (currentCols > maxCols) maxCols = currentCols;
-
-            int startX = GetScreenWidth() / 2 - (maxCols * fixedCharWidth) / 2;
-            int y = GetScreenHeight() / 2 - 80;
-
-            int row = 0;
-            int col = 0;
-            for (const char* p = title; *p != '\0'; p++) {
-                if (*p == '\n') {
-                    row++;
-                    col = 0;
-                } else {
-                    if (*p != ' ') {
-                        char cStr[2] = { *p, '\0' };
-                        DrawText(cStr, startX + col * fixedCharWidth, y + row * lineHeight, titleFontSize, GREEN);
-                    }
-                    col++;
-                }
-            }
-
-            if ((int)(GetTime() * 2) % 2 == 0) {
-                DrawText("press enter to play",
-                    GetScreenWidth() / 2 - MeasureText("press enter to play", 18) / 2,
-                    GetScreenHeight() / 2 + 80,
-                    18, DARKGREEN);
-            }
+            drawAsciiScreen(title, "press enter to play");
         EndDrawing();
     }
 
@@ -689,6 +738,11 @@ int main(void) {
                 currentLevel++;
                 PlaySound(doorSound);
                 std::string nextFile = "src/assets/rooms/room" + std::to_string(currentLevel) + ".txt";
+                if (!FileExists(nextFile.c_str())) { // No more rooms
+                    StopSound(walkSound);
+                    showEndScreen();
+                    break;
+                }
                 if (!loadLevelFile(nextFile, level)) {
                     currentLevel--;
                 } else {
