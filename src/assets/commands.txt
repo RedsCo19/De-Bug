@@ -1,0 +1,12 @@
+ls
+list the files on this computer
+nano
+open a file to edit it (nano <file>)
+help
+show this list
+hint
+get a hint for this puzzle
+run
+run a saved file to test your answer (run <file>)
+exit
+leave the computer

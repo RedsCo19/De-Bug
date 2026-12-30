@@ -339,7 +339,7 @@ int main(void) {
     Sound walkSound     = LoadSound("src/assets/sounds/walk.mp3");
     Sound jumpSound     = LoadSound("src/assets/sounds/jump.mp3");
     Sound doorSound     = LoadSound("src/assets/sounds/door.mp3");
-    Sound key           = LoadSound("src/assets/sounds/key1.mp3");
+    Sound key           = LoadSound("src/assets/sounds/type1.mp3");
 
     LevelData level;
     if (!loadLevelFile("src/assets/rooms/room1.txt", level)) {

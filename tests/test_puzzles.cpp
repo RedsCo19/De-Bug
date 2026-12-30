@@ -51,7 +51,11 @@ static void test_all_levels_load() {
         std::string id = "challenge" + std::to_string(n);
         Room* room = gs.rooms.count(id) ? &gs.rooms[id] : nullptr;
         CHECK(room != nullptr);
-        if (room) CHECK(room->puzzle.status == PuzzleStatus::Locked);
+        if (!room) continue;
+        CHECK(room->puzzle.status == PuzzleStatus::Locked);
+        // help prints these, so none may be blank
+        for (const auto& c : room->puzzle.availableCommands)
+            CHECK(!gs.commandDescriptions[c].empty());
     }
 }
 
