@@ -573,15 +573,17 @@ int main(void) {
         vector<BoundingBox> platformBounds = buildPlatformBounds(level);
         vector<BoundingBox> solidBounds = buildSolidBounds(level);
 
+        // Shared by collision and drawing so both use the same height this frame
+        float bridgeOffsetY = -20.0f;
         if (bridgeSpawned && !level.bridgeBoxes.empty()) {
             float now = (float)GetTime();
             float t = (now - bridgeSpawnTime) / BRIDGE_RISE_DURATION;
             if (t > 1.0f) t = 1.0f;
             float ease = 1.0f - (1.0f - t) * (1.0f - t) * (1.0f - t);
+            bridgeOffsetY = -20.0f + 20.0f * ease;
             for (const auto& b : level.bridgeBoxes) {
-                float currentY = (b.position.y - 20.0f) + 20.0f * ease;
                 solidBounds.push_back(makeBoundingBox(
-                    { b.position.x, currentY, b.position.z }, b.size));
+                    { b.position.x, b.position.y + bridgeOffsetY, b.position.z }, b.size));
             }
         }
 
@@ -868,13 +870,8 @@ int main(void) {
 
             // Draw bridge with rise animation
             if (bridgeSpawned && !level.bridgeBoxes.empty()) {
-                float now = (float)GetTime();
-                float t = (now - bridgeSpawnTime) / BRIDGE_RISE_DURATION;
-                if (t > 1.0f) t = 1.0f;
-                float ease = 1.0f - (1.0f - t) * (1.0f - t) * (1.0f - t);
                 for (const auto& b : level.bridgeBoxes) {
-                    float currentY = (b.position.y - 20.0f) + 20.0f * ease;
-                    Vector3 drawPos = { b.position.x, currentY, b.position.z };
+                    Vector3 drawPos = { b.position.x, b.position.y + bridgeOffsetY, b.position.z };
                     DrawCubeV(drawPos, b.size, b.color);
                     DrawCubeWiresV(drawPos, b.size, BLACK);
                 }
